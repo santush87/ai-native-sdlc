@@ -1,0 +1,23 @@
+.DS_Store
+
+# Local evidence and machine-specific state
+.env
+.env.*
+*.pem
+*.key
+**/__pycache__/
+*.py[cod]
+*.jsonl
+/.codex/
+/.claude/
+/private-evidence/
+/artifacts-local/
+/evaluations/*/qualification/
+/evaluations/*/results/
+/evaluations/*/maintenance/
+/evaluations/*/series-*/
+/evaluations/*/freeze*.json
+/evaluations/*/controls.json
+/evaluations/*/operator-red.json
+/evaluations/*/assisted-freeze.json
+*.zip
