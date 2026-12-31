@@ -25,4 +25,4 @@
 
 **Owner disposition:** pending. After independent review, select *accept inactive candidate*, *return for changes*, or *defer*. Record owner, date, identities, decision and resolution of findings. Any L3 activation approval must separately identify the destination framework checkout, preimage, exact entry bytes, permitted operations and recovery. No field here grants migration, publication or release.
 
-Human decisions can be recorded in the owner's decision channel, referencing immutable identities. Keep personal contact details out of the shared snapshot. [Reviewed core](../../../core/engineering.md) · [Task specification](spec.md) · [L3 proposal](activation.md)
+Human decisions can be recorded in the owner's decision channel, referencing immutable identities. Keep personal contact details out of the shared snapshot. [Reviewed core at the baseline commit](https://github.com/santush87/ai-native-sdlc/blob/c6d8b22c467b5641ebd1127adfc732da8d27559c/core/engineering.md) · [Task specification](spec.md) · [L3 proposal](activation.md)
