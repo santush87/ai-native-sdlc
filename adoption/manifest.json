@@ -1,0 +1,15 @@
+{
+  "source": "santush87/ai-native-sdlc",
+  "version": "0.1.0-preview.2",
+  "revision": "sha256:f3c35742dad44c62d62aa1548bcd3ddda35b5bd2f890adcf3ce3539ee781fdb0",
+  "files": [
+    {
+      "source": "core/engineering.md",
+      "target": ".sdlc/engineering.md",
+      "sha256": "f3c35742dad44c62d62aa1548bcd3ddda35b5bd2f890adcf3ce3539ee781fdb0"
+    }
+  ],
+  "project_owned": {
+    "AGENTS.md": "eec0fe55ea88a6fab8b7bc95a10f0a423edcc8e348427f31f7eee0c13474aabb"
+  }
+}

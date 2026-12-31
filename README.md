@@ -1,6 +1,22 @@
 # AI-Native SDLC
 
-This repository contains an inactive engineering framework and the evidence from its development. The [first project pilot](docs/tasks/SDLC-009/spec.md) is in preparation. Installation in the pilot project and activation in this repository each require separate approval.
+AI-Native SDLC is a small, project-local engineering workflow for AI coding agents. It covers authorization, test-first development, test integrity, review and handover between sessions.
+
+## Try the local Codex preview
+
+**[Start here · 0.1.0-preview.2](adoption/README.md)** is the first usable local preview for Codex on macOS. The [final verification](docs/tasks/SDLC-022/spec.md) covers the exact six-file kit, instruction discovery and recovery on disposable projects. Each real project needs its own adoption decision.
+
+The [SDLC-015 conflict rule](docs/tasks/SDLC-015/spec.md) asks the agent to pause a disputed action when instructions conflict about a required check or approval and ask the owner to decide. [SDLC-016](docs/tasks/SDLC-016/spec.md) identifies the package and its checks.
+
+For a first look, from this repository run `python3 -IB adoption/preview.py preview "/absolute/path/to/example"` on a separate, trusted Git example without existing agent instructions. Review the three proposed files. The command prints a patch and makes no project changes. Use the guide for the separate installation, verification and recovery steps.
+
+**Already have an AGENTS.md?** Use the [existing-instructions guide](integration/README.md) from this checkout. Run `python3 -IB integration/existing.py inspect "/absolute/path/to/example"` to inventory the root and module entries without changing the project. Resolve any conflicts before requesting a patch. This [separate helper](docs/tasks/SDLC-012/spec.md) stays outside the six-file kit.
+
+**Already using a preview?** Keep the original kit, project instructions, reviewed patch and lock for verification and recovery. The [isolated updater](docs/tasks/SDLC-020/spec.md) accepts two compatible local kits and independently supplied checksum pins. It supports the [three example layouts](docs/tasks/SDLC-019/spec.md) in disposable Git projects. The [version tests](evaluations/SDLC-020/test_versions.py) cover multiple transitions and recovery. The preview kits themselves remain read-only.
+
+For a future owner-authorized pilot, see the [controlled update procedure](docs/tasks/SDLC-021/spec.md#operator-procedure). It covers an existing installation, read-only review and a separate decision for each write or recovery action. Testing so far covers disposable projects only.
+
+The [first project pilot](docs/tasks/SDLC-009/spec.md), [generic entry check](docs/tasks/SDLC-011/spec.md), [compatible instructions](docs/tasks/SDLC-013/spec.md) and [conflict observations](docs/tasks/SDLC-014/spec.md) describe earlier experiments. This repository remains inactive. Each project decides whether to adopt a specific revision. No global installation, hosted service or paid evaluation is needed for the offline checks.
 
 ## Working source and handover
 
@@ -14,7 +30,7 @@ Add one link per open task. Record the owner’s closure in the task before remo
 
 ## Inactive framework candidate
 
-The [engineering core](core/engineering.md) includes the [SDLC-008 handover change](docs/tasks/SDLC-008/spec.md). Independent human review and owner acceptance of the earlier SDLC-002 draft remain pending. The [human review checklist](docs/tasks/SDLC-002/human-review.md) and [activation proposal](docs/tasks/SDLC-002/activation.md) cover that earlier draft only. The [pilot fragment](core/entry.md) is historical.
+The [engineering core](core/engineering.md) includes the [SDLC-008 handover change](docs/tasks/SDLC-008/spec.md) and the [SDLC-015 conflict rule](docs/tasks/SDLC-015/spec.md). Independent human review and owner acceptance of the earlier SDLC-002 draft remain pending. The [human review checklist](docs/tasks/SDLC-002/human-review.md) and [activation proposal](docs/tasks/SDLC-002/activation.md) cover that earlier draft only. The [pilot fragment](core/entry.md) is historical.
 
 | Read when needed | Purpose |
 | --- | --- |
@@ -63,6 +79,20 @@ for line in queue.read_text(encoding="utf-8").splitlines():
 print(f"{checked} local references resolved, {len(seen)} open task links checked")
 PYTHON
 ```
+
+## Reproduce the local preview
+
+From the repository root, compare the first digest with the [candidate record](docs/tasks/SDLC-016/spec.md), inspect the listed files and run the [preview checks](evaluations/SDLC-010/test_preview.py) on disposable Git projects.
+
+```sh
+shasum -a 256 adoption/SHA256SUMS
+shasum -a 256 -c adoption/SHA256SUMS
+python3 -IB -m unittest discover -s evaluations/SDLC-010 -v
+```
+
+Expect five matching files and 14 passing checks. To recreate the standalone folder, copy just the five files in `adoption/SHA256SUMS` and the list itself to a new, empty directory, preserving relative paths. Recheck the list and files there. Set `kit` in the [guide](adoption/README.md) to that directory.
+
+For the separate [existing-instructions checks](evaluations/SDLC-012/test_existing.py), run `python3 -IB -m unittest discover -s evaluations/SDLC-012 -v` from the framework root. Expect 19 passes on disposable Git projects.
 
 ## Offline pilot checks
 
